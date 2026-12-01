@@ -2114,7 +2114,7 @@
         },
         "JData": {
             "P_ACTION_CODE": "CUS.U.WALLET_TRANSFER",
-            "P_USER_ID": "1",
+            "P_USER_ID": "P-1042",
             "P_USER_TYPE": "CUSTOMER",
             "P_NOTIFICATION_IDS": [
                 1,
