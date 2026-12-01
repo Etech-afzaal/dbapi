@@ -25,7 +25,8 @@
             "P_ACTION_CODE": "AUT.U.CHANGE_PASSWORD",
             "P_LOGIN_ID": "amrankhan1002",
             "P_OLD_PASSWORD": "test@1234",
-            "P_NEW_PASSWORD": "test1234"
+            "P_NEW_PASSWORD": "test1234",
+            "P_IS_WEB": true
         },
         "Notes": "Test Notes ..."
     },
@@ -68,7 +69,8 @@
             "P_LATITUDE": "31.5204",
             "P_LONGITUDE": "74.3587",
             "P_NOTES": "Exchange 1 gram of gold for 50 grams of silver",
-            "P_DISCOUNT_AMOUNT": 0
+            "P_DISCOUNT_AMOUNT": 0,
+            "P_IS_WEB": true
         },
         "Notes": "createExchangeOrder"
     },
@@ -111,7 +113,8 @@
                 "P_CVV2": ""
             },
             "P_PROCESSOR_NAME": "",
-            "P_PROCESSOR_TOKEN": ""
+            "P_PROCESSOR_TOKEN": "",
+            "P_IS_WEB": true
         },
         "Notes": "createMoneyTransaction - Cash Deposit"
     },
@@ -161,7 +164,8 @@
             "P_LATITUDE": "31.5204",
             "P_LONGITUDE": "74.3587",
             "P_NOTES": "Redeem 10 grams of gold into physical gold products",
-            "P_DISCOUNT_AMOUNT": 0
+            "P_DISCOUNT_AMOUNT": 0,
+            "P_IS_WEB": true
         },
         "Notes": "createRedeemOrder"
     },
@@ -196,7 +200,8 @@
                 "P_FILE_NAME": "passport_ali_raza.pdf",
                 "P_ATTACHMENT_URL": "/uploads/customers/101/passport_ali_raza.pdf",
                 "P_MIME_TYPE": "application/pdf"
-            }
+            },
+            "P_IS_WEB": true
         },
         "Notes": "documentManagment"
     },
@@ -227,7 +232,8 @@
             "P_METAL_TO_EXCHANGE": "GLD",
             "P_METAL_TO_EXCHANGE_ACQUIRE": "SLV",
             "P_QUANTITY": "1.5",
-            "P_UNIT": "g"
+            "P_UNIT": "g",
+            "P_IS_WEB": true
         },
         "Notes": "exchangeMetalCalculator  -  ASSETS CODES: GLD, SLV ,PLT"
     },
@@ -258,7 +264,8 @@
             "P_FORGOT": "username",
             "P_EMAIL": "khan@gmail.com",
             "P_CNIC": "4546DF565465GRT",
-            "P_PRESET_OTP": "000000"
+            "P_PRESET_OTP": "000000",
+            "P_IS_WEB": true
         },
         "Notes": "forgotLoginID - P_CNIC is currently optional because it has not yet been implemented in the design. Either P_PHONE or P_EMAIL can be provided. P_FORGOT will only be provided in forgot login id"
     },
@@ -287,7 +294,8 @@
         "JData": {
             "P_ACTION_CODE": "AUT.S.FORGOT_PASSWORD_OTP",
             "P_LOGIN_ID": "amrankhan1002",
-            "P_PRESET_OTP": "000000"
+            "P_PRESET_OTP": "000000",
+            "P_IS_WEB": true
         },
         "Notes": "forgotPassword"
     },
@@ -318,7 +326,8 @@
             "P_CONTACT_TYPE": "phone",
             "P_DESTINATION": "0092321-2412121",
             "P_PRESET_OTP": "000000",
-            "P_PURPOSE": "REGISTER"
+            "P_PURPOSE": "REGISTER",
+            "P_IS_WEB": true
         },
         "Notes": "generate_otp - P_PURPOSE is an ENUM parameter that accepts the following values: FORGOT LOGIN ID, RESET PASSWORD, FORGOT PASSWORD, REGISTER, LOGIN, DELETE DOCUMENT, DELETE PROFILE, OTP_METHOD, FORGOT PIN, WITHDRAWAL"
     },
@@ -346,7 +355,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "AUT.S.AUTH",
-            "P_ACCOUNT_NUM": "P-1042"
+            "P_ACCOUNT_NUM": "P-1042",
+            "P_IS_WEB": true
         },
         "Notes": "getAuth"
     },
@@ -374,7 +384,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "FIN.S.CREDIT_CARD",
-            "P_ACCOUNT_NUM": "P-1042"
+            "P_ACCOUNT_NUM": "P-1042",
+            "P_IS_WEB": true
         },
         "Notes": "getCreditCard"
     },
@@ -402,7 +413,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "CUS.S.CUSTOMER",
-            "P_ACCOUNT_NUMBER": "P-1042"
+            "P_ACCOUNT_NUMBER": "P-1042",
+            "P_IS_WEB": true
         },
         "Notes": "getCustomer"
     },
@@ -430,7 +442,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "CMN.S.DROPDOWN",
-            "P_CATEGORY": "pakistan_cities"
+            "P_CATEGORY": "pakistan_cities",
+            "P_IS_WEB": true
         },
         "Notes": "getDropDownValue"
     },
@@ -461,7 +474,8 @@
         },
         "JData": {
             "P_ACTION_CODE": "INV.S.INVENTORY",
-            "P_ITEM_TYPE": "chain"
+            "P_ITEM_TYPE": "chain",
+            "P_IS_WEB": true
         },
         "Notes": "getInventory"
     },
@@ -495,7 +509,8 @@
         "JData": {
             "P_ACTION_CODE": "TRN.S.MONEY_TRANSACTION",
             "P_ACCOUNT_NUM": "P-1042",
-            "P_REQUEST_TYPE": "ALL"
+            "P_REQUEST_TYPE": "ALL",
+            "P_IS_WEB": true
         },
         "Notes": "getMoneyManager"
     },
@@ -523,7 +538,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "CNT.S.NEWS",
-            "P_ASSET_CODE": "ALL"
+            "P_ASSET_CODE": "ALL",
+            "P_IS_WEB": true
         },
         "Notes": "getNews"
     },
@@ -557,7 +573,8 @@
         "JData": {
             "P_ACTION_CODE": "ORD.S.GET_ORDERS",
             "P_ACCOUNT_NUMBER": "P-1042",
-            "P_ORDER_TYPE": "ALL"
+            "P_ORDER_TYPE": "ALL",
+            "P_IS_WEB": true
         },
         "Notes": "getOrders"
     },
@@ -588,7 +605,8 @@
             "P_ACCOUNT_NUM": "ACCOUNT_NUMBER",
             "P_UPDATE_TYPE": "NAME",
             "P_FIRST_NAME": "New First Name",
-            "P_LAST_NAME": "New Last Name"
+            "P_LAST_NAME": "New Last Name",
+            "P_IS_WEB": true
         },
         "Notes": "updateCustomer"
     },
@@ -633,7 +651,8 @@
             },
             "P_CUSTOMER_STATUS": "registration_request",
             "P_CORPORATE_ACCOUNT_REC_ID": "",
-            "P_BY": "SYSTEM"
+            "P_BY": "SYSTEM",
+            "P_IS_WEB": true
         },
         "Notes": "upsertCustomer"
     },
@@ -662,7 +681,8 @@
         "JData": {
             "P_ACTION_CODE": "CUS.D.CUSTOMER",
             "P_LOGIN_ID": "amrankhan1002",
-            "P_PRESET_OTP": "000000"
+            "P_PRESET_OTP": "000000",
+            "P_IS_WEB": true
         },
         "Notes": "requestDeleteAccount"
     },
@@ -695,7 +715,8 @@
             "P_LABEL": "My Personal Number",
             "P_VALUE": "+923014455678",
             "P_IS_CALL": true,
-            "P_IS_SMS": true
+            "P_IS_SMS": true,
+            "P_IS_WEB": true
         },
         "Notes": "upsertAdditionalContact\n\nACTION CODE: CUS.U.ADDTIONAL_CONTACT\n\n1. INSERT - Add Phone Contact\n{\n  \"jData\": {\n    \"P_LOGIN_ID\": \"amrankhan1002\",\n    \"P_CONTACT_TYPE\": \"PHONE\",\n    \"P_LABEL\": \"Personal\",\n    \"P_VALUE\": \"03001234567\",\n    \"P_IS_CALL\": true,\n    \"P_IS_SMS\": true\n  }\n}\n\n2. INSERT - Add Email Contact\n{\n  \"jData\": {\n    \"P_LOGIN_ID\": \"amrankhan1002\",\n    \"P_CONTACT_TYPE\": \"EMAIL\",\n    \"P_LABEL\": \"Work\",\n    \"P_VALUE\": \"amran.work@example.com\"\n  }\n}\n\nNote: P_IS_CALL and P_IS_SMS are not required for EMAIL contacts.\n\n3. UPDATE - Edit Existing Phone Contact\n{\n  \"jData\": {\n    \"P_LOGIN_ID\": \"amrankhan1002\",\n    \"P_OLD_CONTACT_TYPE\": \"PHONE\",\n    \"P_OLD_VALUE\": \"03001234567\",\n    \"P_CONTACT_TYPE\": \"PHONE\",\n    \"P_LABEL\": \"Office\",\n    \"P_VALUE\": \"03009876543\",\n    \"P_IS_CALL\": true,\n    \"P_IS_SMS\": false\n  }\n}\n\nNote: For UPDATE, P_OLD_CONTACT_TYPE and P_OLD_VALUE are required to identify the existing contact. For INSERT, these fields are not required."
     },
@@ -725,7 +746,8 @@
             "P_ACTION_CODE": "CUS.D.DELETE_ADDTIONAL_CONTACT",
             "P_LOGIN_ID": "amrankhan1002",
             "P_CONTACT_TYPE": "PHONE",
-            "P_VALUE": "+923014455678"
+            "P_VALUE": "+923014455678",
+            "P_IS_WEB": true
         },
         "Notes": "deleteAdditionalContact"
     },
@@ -755,7 +777,8 @@
             "P_ACTION_CODE": "CUS.U.PREFERENCES",
             "P_LOGIN_ID": "aliahmed6007",
             "P_PREFERENCE_KEY": "theme",
-            "P_PREFERENCE_VALUE": "system"
+            "P_PREFERENCE_VALUE": "system",
+            "P_IS_WEB": true
         },
         "Notes": "savePreferences"
     },
@@ -785,7 +808,8 @@
             "P_ACTION_CODE": "AUT.S.LOGIN",
             "P_LOGIN_ID": "khan@gmail.com",
             "P_PASSWORD": "user@12345",
-            "P_PRESET_OTP": "000000"
+            "P_PRESET_OTP": "000000",
+            "P_IS_WEB": true
         },
         "Notes": "loginCustomer"
     },
@@ -813,7 +837,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "AUT.S.AUTH_TOKEN",
-            "P_USER_AUTH_TOKEN": ""
+            "P_USER_AUTH_TOKEN": "",
+            "P_IS_WEB": true
         },
         "Notes": "loginCustomer"
     },
@@ -841,7 +866,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "AUT.U.AUTH_TOKEN",
-            "P_USER_AUTH_TOKEN": ""
+            "P_USER_AUTH_TOKEN": "",
+            "P_IS_WEB": true
         },
         "Notes": "loginCustomer"
     },
@@ -869,7 +895,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "AUT.S.VERIFY_EXISTING_NUMBER",
-            "P_PHONE_NUM": "321-2412121"
+            "P_PHONE_NUM": "321-2412121",
+            "P_IS_WEB": true
         },
         "Notes": "verifiyExistingNumber"
     },
@@ -900,7 +927,8 @@
             "P_CONTACT_TYPE": "email",
             "P_DESTINATION": "khan@gmail.com",
             "P_OTP_CODE": "000000",
-            "P_PURPOSE": "FORGOT LOGIN ID"
+            "P_PURPOSE": "FORGOT LOGIN ID",
+            "P_IS_WEB": true
         },
         "Notes": "verifyOtp - P_PURPOSE is an ENUM parameter that accepts the following values: FORGOT LOGIN ID, RESET PASSWORD, FORGOT PASSWORD, REGISTER, LOGIN, DELETE DOCUMENT, DELETE PROFILE, OTP_METHOD, WITHDRAWAL"
     },
@@ -930,7 +958,8 @@
             "P_ACTION_CODE": "AUT.U.RESET_PASSWORD",
             "P_LOGIN_ID": "khan@gmail.com",
             "P_NEW_PASSWORD": "test@1234",
-            "P_RESET_TOKEN": "9452d267-dce0-11f1-862e-0affdbde1551"
+            "P_RESET_TOKEN": "9452d267-dce0-11f1-862e-0affdbde1551",
+            "P_IS_WEB": true
         },
         "Notes": "resetPassword"
     },
@@ -959,7 +988,8 @@
         "JData": {
             "P_ACTION_CODE": "WLT.S.WALLETS",
             "P_ACCOUNT_NUMBER": "P-1046",
-            "P_BY": ""
+            "P_BY": "",
+            "P_IS_WEB": true
         },
         "Notes": "getWallets"
     },
@@ -1007,7 +1037,8 @@
             "P_OFFER_TO_CUSTOMER": true,
             "P_DISPLAY_ORDER": 1,
             "P_ALERT_ON_LOW_STOCK": 10,
-            "P_TRANSACTION_FEE": 100
+            "P_TRANSACTION_FEE": 100,
+            "P_IS_WEB": true
         },
         "Notes": "upsertProduct"
     },
@@ -1035,7 +1066,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "PRD.S.PRODUCT",
-            "P_PRODUCT_REC_ID": 2
+            "P_PRODUCT_REC_ID": 2,
+            "P_IS_WEB": true
         },
         "Notes": "getProduct"
     },
@@ -1070,7 +1102,8 @@
             "P_ASSET_CODE": "GLD",
             "P_ASSET_TYPE": "Metal",
             "P_PRODUCT_CODE": "GLD-10G",
-            "P_AVAILABILITY_STATUS": "available"
+            "P_AVAILABILITY_STATUS": "available",
+            "P_IS_WEB": true
         },
         "Notes": "update Inventory"
     },
@@ -1104,7 +1137,8 @@
             "P_ASSET_CODE": "GLD",
             "P_ASSET_TYPE": "Metal",
             "P_PRODUCT_CODE": "GLD-10G",
-            "P_AVAILABILITY_STATUS": "available"
+            "P_AVAILABILITY_STATUS": "available",
+            "P_IS_WEB": true
         },
         "Notes": "Insert Inventory"
     },
@@ -1140,7 +1174,8 @@
             "P_NOTES": "",
             "P_BACKOFFICE_POST_NUMBER": "",
             "P_TRANS_POSTED_AT": "",
-            "P_BY": ""
+            "P_BY": "",
+            "P_IS_WEB": true
         },
         "Notes": "updateMoneyTransaction"
     },
@@ -1169,7 +1204,8 @@
         "JData": {
             "P_ACTION_CODE": "FIN.S.RATES",
             "P_ASSET_CODE": "GLD",
-            "P_CURRENCY": "USD"
+            "P_CURRENCY": "USD",
+            "P_IS_WEB": true
         },
         "Notes": "getRates"
     },
@@ -1198,7 +1234,8 @@
         "JData": {
             "P_ACTION_CODE": "FIN.S.ACCOUNT_VERIFICATION",
             "P_LOGIN_ID": "khan@gmail.com",
-            "P_ACCOUNT_NUM": "P-1042"
+            "P_ACCOUNT_NUM": "P-1042",
+            "P_IS_WEB": true
         },
         "Notes": "verifyAccountNum"
     },
@@ -1229,7 +1266,8 @@
             "P_METAL_CODE": "SLV",
             "P_UNIT": "g",
             "P_WEIGHT": "1.5",
-            "P_AMOUNT": "2000"
+            "P_AMOUNT": "2000",
+            "P_IS_WEB": true
         },
         "Notes": "metalToCashConverter"
     },
@@ -1256,7 +1294,8 @@
         },
         "JMetaData": {},
         "JData": {
-            "P_ACTION_CODE": "CNT.S.PROMOTIONS"
+            "P_ACTION_CODE": "CNT.S.PROMOTIONS",
+            "P_IS_WEB": true
         },
         "Notes": "getPromotions"
     },
@@ -1287,7 +1326,8 @@
             "P_APP_NAME": "GFT",
             "P_VIEW_NAME": "login",
             "P_KEY": "app-customer-register-heading-placeholder-maxlen",
-            "P_VALUE": "110"
+            "P_VALUE": "110",
+            "P_IS_WEB": true
         },
         "Notes": "upsertContent"
     },
@@ -1316,7 +1356,8 @@
         "JData": {
             "P_ACTION_CODE": "CMN.S.APP_CONTENT",
             "P_APP_NAME": "GFT",
-            "P_KEY": "app-customer-name"
+            "P_KEY": "app-customer-name",
+            "P_IS_WEB": true
         },
         "Notes": "getContent"
     },
@@ -1343,7 +1384,8 @@
         },
         "JMetaData": {},
         "JData": {
-            "P_ACTION_CODE": "MSG.S.OUTBOUND_QUEUE"
+            "P_ACTION_CODE": "MSG.S.OUTBOUND_QUEUE",
+            "P_IS_WEB": true
         },
         "Notes": "getPendingOutboundMessages"
     },
@@ -1373,7 +1415,8 @@
             "P_ACTION_CODE": "MSG.I.OUTBOUND_QUEUE",
             "P_MESSAGE_GUI_ID": "MSG-5672",
             "P_CURRENT_STATUS": "SENT",
-            "P_DELIVERY_STATUS": "RECIEVED"
+            "P_DELIVERY_STATUS": "RECIEVED",
+            "P_IS_WEB": true
         },
         "Notes": "updateOutboundMessageStatus"
     },
@@ -1406,7 +1449,8 @@
             "P_CUSTOMER_NAME": "Amran Khan",
             "P_CUSTOMER_EMAIL": "khan@gmail.com",
             "P_CUSTOMER_PHONE": "0092321-2412121",
-            "P_ACCOUNT_NUMBER": "P-1042"
+            "P_ACCOUNT_NUMBER": "P-1042",
+            "P_IS_WEB": true
         },
         "Notes": "submitFeedback"
     },
@@ -1434,7 +1478,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "CMN.S.BRANCHES",
-            "P_ORGRNIZATION_NAME": "GFT"
+            "P_ORGRNIZATION_NAME": "GFT",
+            "P_IS_WEB": true
         },
         "Notes": "submitFeedback"
     },
@@ -1489,7 +1534,8 @@
                 "network_type": "Wi-Fi",
                 "carrier": "Zong",
                 "ip_address": "192.168.1.24"
-            }
+            },
+            "P_IS_WEB": true
         },
         "Notes": "submitFeedback"
     },
@@ -1518,7 +1564,8 @@
         "JData": {
             "P_ACTION_CODE": "CUS.I.SET_PIN",
             "P_ACCOUNT_NUM": "P-1042",
-            "P_PIN": "123456"
+            "P_PIN": "123456",
+            "P_IS_WEB": true
         },
         "Notes": "setPin"
     },
@@ -1549,7 +1596,8 @@
         "JData": {
             "P_ACTION_CODE": "AUT.S.LOGIN_WITH_PIN_BIOMETRIC",
             "P_ACCOUNT_NUM": "P-1042",
-            "P_PIN": "123456"
+            "P_PIN": "123456",
+            "P_IS_WEB": true
         },
         "Notes": "loginCustomerWithBiometric\n\nACTION CODE: AUT.S.LOGIN_WITH_PIN_BIOMETRIC\n\n1. Login Using PIN\n{\n  \"jData\": {\n    \"P_ACCOUNT_NUM\": \"P-1042\",\n    \"P_PIN\": \"123456\"\n  }\n}\n\nNote: For PIN login, P_PIN is required. BIOMETRIC_VERIFIED is not required.\n\n2. Login Using Fingerprint or Face ID\n{\n  \"jMetaData\": {\n    \"BIOMETRIC_VERIFIED\": true\n  },\n  \"jData\": {\n    \"P_ACCOUNT_NUM\": \"P-1042\"\n  }\n}\n\nNote: For Fingerprint or Face ID login, remove P_PIN from jData and set BIOMETRIC_VERIFIED to true in jMetaData after successful biometric verification.\n\nIMPORTANT: The backend must securely verify biometric authorization. A client-provided BIOMETRIC_VERIFIED flag alone is not sufficient proof of authentication."
     },
@@ -1579,7 +1627,8 @@
             "P_ACTION_CODE": "AUT.U.RESET_PIN",
             "P_ACCOUNT_NUM": "P-1042",
             "P_NEW_PIN": "123456",
-            "P_RESET_TOKEN": ""
+            "P_RESET_TOKEN": "",
+            "P_IS_WEB": true
         },
         "Notes": "resetPin"
     },
@@ -1607,7 +1656,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "TRN.I.WITHDRAW",
-            "P_ACCOUNT_NUM": "P-1042"
+            "P_ACCOUNT_NUM": "P-1042",
+            "P_IS_WEB": true
         },
         "Notes": "createMoneyWithdrawal"
     },
@@ -1647,7 +1697,8 @@
             "P_RECEIVER_INFO": {
                 "P_INSTITUTION_NAME": "Bank Al Habib",
                 "P_ACCOUNT_NUMBER": "32322442344345"
-            }
+            },
+            "P_IS_WEB": true
         },
         "Notes": "createMoneyDeposit"
     },
@@ -1674,7 +1725,8 @@
         },
         "JMetaData": {},
         "JData": {
-            "P_ACTION_CODE": "TRN.S.PROCESSING_FEE"
+            "P_ACTION_CODE": "TRN.S.PROCESSING_FEE",
+            "P_IS_WEB": true
         },
         "Notes": "getProcessingFee"
     },
@@ -1702,7 +1754,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "ORG.S.BANKS",
-            "P_ORGRNIZATION_NAME": "GFT"
+            "P_ORGRNIZATION_NAME": "GFT",
+            "P_IS_WEB": true
         },
         "Notes": "getBanks"
     },
@@ -1732,7 +1785,8 @@
             "P_ACTION_CODE": "ORD.S.BUY_QUOTE",
             "P_CUSTOMER_REQUEST": {
                 "P_AMOUNT": 55000
-            }
+            },
+            "P_IS_WEB": true
         },
         "Notes": "getBuyQuote"
     },
@@ -1765,7 +1819,8 @@
             "P_LOCATION": "Dolmen Mall",
             "P_APPOINTMENT_DATE": "2026-12-04",
             "P_TIME_SLOT": "10:00 am - 12:00 pm",
-            "P_COMMENTS": "I will pick up my order."
+            "P_COMMENTS": "I will pick up my order.",
+            "P_IS_WEB": true
         },
         "Notes": "createProductAppointment"
     },
@@ -1809,7 +1864,8 @@
                         "is_featured": true
                     }
                 ]
-            }
+            },
+            "P_IS_WEB": true
         },
         "Notes": "createPhysicalSellRequest"
     },
@@ -1837,7 +1893,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "INV.S.INVENTORY_BY_AMOUNT",
-            "P_AMOIUNT": "2100.00"
+            "P_AMOIUNT": "2100.00",
+            "P_IS_WEB": true
         },
         "Notes": "createPhysicalSellRequest"
     },
@@ -1865,7 +1922,8 @@
         "JMetaData": {},
         "JData": {
             "P_ACTION_CODE": "ORG.S.E_WALLETS",
-            "P_ORGRNIZATION_NAME": "GFT"
+            "P_ORGRNIZATION_NAME": "GFT",
+            "P_IS_WEB": true
         },
         "Notes": "getEWallets"
     },
@@ -1895,7 +1953,8 @@
             "P_ACTION_CODE": "CUS.I.SUB_ACCOUNT",
             "P_ACCOUNT_NUM": "P-1042",
             "P_SUB_ACCOUNT_NAME": "Fatima's Account",
-            "P_NOTES": "My daughters account"
+            "P_NOTES": "My daughters account",
+            "P_IS_WEB": true
         },
         "Notes": "createSubAccount"
     },
@@ -1926,7 +1985,8 @@
             "P_ACCOUNT_NUM": "P-1664",
             "P_SUB_ACCOUNT_NUM": "SA-1219",
             "P_SUB_ACCOUNT_NAME": "Fatima's Account",
-            "P_NOTES": "My daughters account"
+            "P_NOTES": "My daughters account",
+            "P_IS_WEB": true
         },
         "Notes": "updateSubAccount"
     },
@@ -1955,7 +2015,8 @@
         "JData": {
             "P_ACTION_CODE": "CUS.D.SUB_ACCOUNT",
             "P_ACCOUNT_NUM": "P-1664",
-            "P_SUB_ACCOUNT_NUM": "SA-1219"
+            "P_SUB_ACCOUNT_NUM": "SA-1219",
+            "P_IS_WEB": true
         },
         "Notes": "deleteSubAccount"
     },
@@ -1987,7 +2048,8 @@
             "P_SUB_ACCOUNT_NUM": "SA-ACCOUNT_NUM",
             "P_ASSET_CODE": "CASH",
             "P_AMOUNT": 240000,
-            "P_DIRECTION": "MAIN_TO_SUB"
+            "P_DIRECTION": "MAIN_TO_SUB",
+            "P_IS_WEB": true
         },
         "Notes": "deleteSubAccount"
     }
