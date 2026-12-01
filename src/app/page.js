@@ -4,7 +4,12 @@ import styles from "./home.module.css";
 export default function Home() {
   return (
     <main className={styles.home}>
-      <h1 className={styles.title}>Postman API Clients</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Postman API Clients</h1>
+        <form action="/api/auth/logout" method="post">
+          <button className={styles.logoutButton} type="submit">Log out</button>
+        </form>
+      </header>
       <div className={styles.cards}>
         <section className={styles.card} aria-labelledby="elite-title">
           <h2 id="elite-title">Elite Postman</h2>

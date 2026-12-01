@@ -1,3 +1,5 @@
+import { authenticationRequiredResponse, hasSession } from "@/lib/api-auth";
+
 function safeJsonParse(value) {
   if (typeof value !== "string") return value;
 
@@ -45,6 +47,7 @@ function findFlightsDeep(obj) {
 }
 
 export async function POST(request) {
+  if (!hasSession(request)) return authenticationRequiredResponse();
   try {
     const body = await request.json();
 
@@ -128,3 +131,4 @@ export async function POST(request) {
     );
   }
 }
+

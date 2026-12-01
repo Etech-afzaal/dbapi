@@ -1,9 +1,12 @@
+import { authenticationRequiredResponse, hasSession } from "@/lib/api-auth";
+
 /**
  * DBAPI Proxy Route
  * Backend endpoint that forwards requests to DBAPI to avoid CORS issues
  */
 
 export async function POST(request) {
+    if (!hasSession(request)) return authenticationRequiredResponse();
     try {
         const body = await request.json();
 
@@ -132,3 +135,4 @@ return new Response(
         );
     }
 }
+

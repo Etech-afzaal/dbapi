@@ -1,3 +1,5 @@
+import { authenticationRequiredResponse, hasSession } from "@/lib/api-auth";
+
 /**
  * DBAPI Proxy Route
  * Backend endpoint that forwards requests to DBAPI to avoid CORS issues
@@ -6,6 +8,12 @@
 export async function POST(request) {
     try {
         const body = await request.json();
+
+        const requestedActionCode = String(body?.ActionCode || "").trim();
+        const isLoginAction = requestedActionCode === "CMN.S.POSTMAN_LOGIN";
+        if (!isLoginAction && !hasSession(request)) {
+            return authenticationRequiredResponse();
+        }
 
         // Extract DBAPI fields from request - per developer spec
         const {
@@ -122,3 +130,4 @@ export async function POST(request) {
         );
     }
 }
+

@@ -5,9 +5,37 @@
 }
 
 .title {
-  margin-bottom: 30px;
+  margin-bottom: 0;
   color: #263b53;
   text-align: center;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  min-height: 42px;
+}
+
+.logoutButton {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 6px;
+  background: #0070f3;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.logoutButton:hover {
+  background: #005bb5;
 }
 
 .cards {
@@ -72,5 +100,7 @@
 @media (max-width: 480px) {
   .home { padding: 0 12px; }
   .card { padding: 20px; }
-  .title { font-size: 1.7rem; }
+  .title { font-size: 1.7rem; padding-right: 92px; }
+  .header { justify-content: flex-start; }
+  .logoutButton { padding: 9px 12px; font-size: 13px; }
 }
