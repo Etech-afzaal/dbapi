@@ -2051,6 +2051,78 @@
             "P_DIRECTION": "MAIN_TO_SUB",
             "P_IS_WEB": true
         },
-        "Notes": "deleteSubAccount"
+        "Notes": "WALLETTRANSFER"
+    },
+    {
+        "JHeader": {
+            "client": "BlinkRide",
+            "clientIP": "72.255.1.149",
+            "accessToken": "fad9017e31bd0927a6bc42996df9e22708b736112f3ef801fd30d7213c146a03",
+            "accessKey": "0f5aac120ac2746e8548dcdb565b06d9772248b51ab669f45c08dc51a4291f16",
+            "Source": "AZSPostman",
+            "Target": "GFTAPI",
+            "deviceType": "Mobile",
+            "deviceInfo": "iPhone 14 A2483",
+            "deviceID": "72.255.1.149",
+            "viewName": "LOGIN",
+            "clientVersion": "1.0.0",
+            "APIVersion": "1.0.1",
+            "requestedURL": "http://domain.com/WebAPI/ProcessRequest",
+            "debug": "false",
+            "GPSLatitude": "40.78200",
+            "GPSLongitude": "-73.97783",
+            "GPSSpeed": "22",
+            "GPSBearing": "55"
+        },
+        "JMetaData": {
+            "page": 1,
+            "limit": 20
+        },
+        "JData": {
+            "P_ACTION_CODE": "CUS.U.WALLET_TRANSFER",
+            "P_USER_ID": "1",
+            "P_USER_TYPE": "CUSTOMER",
+            "P_IS_SEEN": "NO",
+            "P_IS_WEB": true
+        },
+        "Notes": "get_notifications"
+    },
+    {
+        "JHeader": {
+            "client": "BlinkRide",
+            "clientIP": "72.255.1.149",
+            "accessToken": "fad9017e31bd0927a6bc42996df9e22708b736112f3ef801fd30d7213c146a03",
+            "accessKey": "0f5aac120ac2746e8548dcdb565b06d9772248b51ab669f45c08dc51a4291f16",
+            "Source": "AZSPostman",
+            "Target": "GFTAPI",
+            "deviceType": "Mobile",
+            "deviceInfo": "iPhone 14 A2483",
+            "deviceID": "72.255.1.149",
+            "viewName": "LOGIN",
+            "clientVersion": "1.0.0",
+            "APIVersion": "1.0.1",
+            "requestedURL": "http://domain.com/WebAPI/ProcessRequest",
+            "debug": "false",
+            "GPSLatitude": "40.78200",
+            "GPSLongitude": "-73.97783",
+            "GPSSpeed": "22",
+            "GPSBearing": "55"
+        },
+        "JMetaData": {
+            "page": 1,
+            "limit": 20
+        },
+        "JData": {
+            "P_ACTION_CODE": "CUS.U.WALLET_TRANSFER",
+            "P_USER_ID": "1",
+            "P_USER_TYPE": "CUSTOMER",
+            "P_NOTIFICATION_IDS": [
+                1,
+                2,
+                3
+            ],
+            "P_IS_WEB": true
+        },
+        "Notes": "mark_notification_as_read"
     }
 ]
