@@ -2079,8 +2079,8 @@
             "limit": 20
         },
         "JData": {
-            "P_ACTION_CODE": "CUS.U.WALLET_TRANSFER",
-            "P_USER_ID": "1",
+            "P_ACTION_CODE": "CMN.S.NOTIFICATIONS",
+            "P_USER_ID": "P-1042",
             "P_USER_TYPE": "CUSTOMER",
             "P_IS_SEEN": "NO",
             "P_IS_WEB": true
@@ -2113,7 +2113,7 @@
             "limit": 20
         },
         "JData": {
-            "P_ACTION_CODE": "CUS.U.WALLET_TRANSFER",
+            "P_ACTION_CODE": "CMN.S.MARK_NOTIFICATIONS_AS_READ",
             "P_USER_ID": "P-1042",
             "P_USER_TYPE": "CUSTOMER",
             "P_NOTIFICATION_IDS": [
