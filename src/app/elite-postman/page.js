@@ -52,6 +52,8 @@ export const GatewayApiTest = ({
               const metaData = item.jMetaData || item.JMetaData || {};
               const notes = item.notes || item.Notes || "";
 
+              const appName = item.AppName || item.appName;
+
               return {
                 code: actionCode,
                 desc: "",
@@ -60,6 +62,7 @@ export const GatewayApiTest = ({
                   ActionCode: actionCode,
                   ViewName: viewName,
                   ClientIP: header.clientIP || header.ClientIP || "::1",
+                  ...(appName ? { AppName: appName } : {}),
                   JsonReq: {
                     JHeader: header,
                     JMetaData: metaData,
@@ -229,6 +232,7 @@ export const GatewayApiTest = ({
         ActionCode: dbapiPayload.ActionCode,
         ViewName: dbapiPayload.ViewName,
         ClientIP: dbapiPayload.ClientIP,
+        ...(dbapiPayload.AppName ? { AppName: dbapiPayload.AppName } : {}),
         JsonReq: {
           JHeader: {
             ...jHeader,

@@ -27,6 +27,7 @@ const blinkRideItems = [
 const gftItems = [
   { href: "/", label: "Back to Home", icon: "home" },
   { href: "/gft-postman", label: "GFT Postman", icon: "person" },
+  { href: "/gft-postman/admin-app", label: "GFT Admin App", icon: "document" },
   { label: "View Database Logs", icon: "database" },
 ];
 

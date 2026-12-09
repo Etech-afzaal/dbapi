@@ -43,6 +43,7 @@ export default function Home() {
           <h2 id="gft-title">GFT Postman</h2>
           <div className={styles.links}>
             <Link href="/gft-postman">GFT Postman</Link>
+            <Link href="/gft-postman/admin-app">GFT Admin App</Link>
             <span className={styles.disabled} aria-disabled="true">
               View Database Logs
             </span>

@@ -22,7 +22,12 @@ export async function POST(request) {
             ClientIP = "::1",
             JsonReq,
             Notes = "",
-            dbapiUrl = process.env.NEXT_PUBLIC_DBAPI_DEV_URL,
+            // Optional: the app name the Gatekeeper passes to request_handler (e.g. GFT_ADMIN).
+            AppName,
+            // Prefer the server-only deployment endpoint when configured. This
+            // keeps login and other server-side calls on the same DBAPI target
+            // in deployments such as EC2, where the dev URL may not be set.
+            dbapiUrl = process.env.DBAPI_URL || process.env.NEXT_PUBLIC_DBAPI_DEV_URL,
         } = body;
 
         // Validate required parameters - DBAPI doesn't accept null values
@@ -55,6 +60,7 @@ export async function POST(request) {
             ActionCode: actionCode,
             ViewName: viewName,
             ClientIP: clientIP,
+            ...(AppName && String(AppName).trim() ? { AppName: String(AppName).trim() } : {}),
             JsonReq: JsonReq, // Should be an object with JHeader, JMetaData, JData
             Notes: notes,
         };
@@ -66,7 +72,9 @@ export async function POST(request) {
             ActionCode: actionCode,
             ViewName: viewName,
             ClientIP: clientIP,
-            bodyPreview: jsonBody.substring(0, 200),
+            bodyPreview: jsonBody
+                .replace(/("access(?:Token|Key)"\s*:\s*")[^"]*"/g, '$1***"')
+                .substring(0, 200),
         });
 
         // Make request to DBAPI with JSON body wrapped in single quotes as string

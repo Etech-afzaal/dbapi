@@ -88,7 +88,7 @@ export async function POST(request) {
 
     const response = NextResponse.json({ authenticated: true });
     response.cookies.set("dbapi_session", randomBytes(32).toString("hex"), {
-      httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 8,
+      httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30,
     });
     return response;
   } catch (error) {
