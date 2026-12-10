@@ -67,6 +67,7 @@ Open [http://localhost:3000](http://localhost:3000). The application redirects u
 | `/blinkride/customer-app` | BlinkRide Customer App client |
 | `/gft-postman` | GFT client |
 | `/gft-postman/admin-app` | GFT Admin App client |
+| `/gft-postman/gateway-connector` | GFT Gateway Connector (GWC.*) client |
 
 ## API routes
 
@@ -88,3 +89,6 @@ Open [http://localhost:3000](http://localhost:3000). The application redirects u
 - DBAPI credentials are sent to the configured DBAPI endpoint for authentication; this app does not maintain a separate user database.
 - The session cookie expires after 30 days. It is HTTP-only, SameSite=Lax, and marked Secure in production.
 - The repository includes `prof_test_script.sql` for database-side testing or reference; it is not run by the Next.js app.
+
+git push origin main
+git push second main

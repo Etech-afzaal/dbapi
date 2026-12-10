@@ -44,6 +44,7 @@ export default function Home() {
           <div className={styles.links}>
             <Link href="/gft-postman">GFT Postman</Link>
             <Link href="/gft-postman/admin-app">GFT Admin App</Link>
+            <Link href="/gft-postman/gateway-connector">GFT Gateway Connector</Link>
             <span className={styles.disabled} aria-disabled="true">
               View Database Logs
             </span>

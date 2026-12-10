@@ -1,0 +1,125 @@
+[
+    {
+        "JHeader": {
+            "client": "GFT_GATEWAY",
+            "clientIP": "72.255.1.149",
+            "accessToken": "fad9017e31bd0927a6bc42996df9e22708b736112f3ef801fd30d7213c146a03",
+            "accessKey": "0f5aac120ac2746e8548dcdb565b06d9772248b51ab669f45c08dc51a4291f16",
+            "Source": "AZSPostman",
+            "Target": "GFTADMIN",
+            "deviceType": "Server",
+            "deviceInfo": "Postman (GFT Gateway Connector)",
+            "deviceID": "72.255.1.149",
+            "viewName": "LOGIN",
+            "clientVersion": "1.0.0",
+            "APIVersion": "1.0.1",
+            "requestedURL": "http://domain.com/WebAPI/ProcessRequest",
+            "debug": "false",
+            "GPSLatitude": "",
+            "GPSLongitude": "",
+            "GPSSpeed": "",
+            "GPSBearing": ""
+        },
+        "JMetaData": {},
+        "JData": {
+            "P_ACTION_CODE": "GWC.S.PENDING_OUTBOUND_MESSAGES",
+            "P_MESSAGE_TYPE": "",
+            "P_LIMIT": 10
+        },
+        "Notes": "Fetch Pending messages (oldest first) and claim them as PROCESSING. P_MESSAGE_TYPE: EMAIL / SMS / WHATSAPP or empty for all. P_LIMIT: 1-50 (default 50). responseCode 2 = nothing pending."
+    },
+    {
+        "JHeader": {
+            "client": "GFT_GATEWAY",
+            "clientIP": "72.255.1.149",
+            "accessToken": "fad9017e31bd0927a6bc42996df9e22708b736112f3ef801fd30d7213c146a03",
+            "accessKey": "0f5aac120ac2746e8548dcdb565b06d9772248b51ab669f45c08dc51a4291f16",
+            "Source": "AZSPostman",
+            "Target": "GFTADMIN",
+            "deviceType": "Server",
+            "deviceInfo": "Postman (GFT Gateway Connector)",
+            "deviceID": "72.255.1.149",
+            "viewName": "LOGIN",
+            "clientVersion": "1.0.0",
+            "APIVersion": "1.0.1",
+            "requestedURL": "http://domain.com/WebAPI/ProcessRequest",
+            "debug": "false",
+            "GPSLatitude": "",
+            "GPSLongitude": "",
+            "GPSSpeed": "",
+            "GPSBearing": ""
+        },
+        "JMetaData": {},
+        "JData": {
+            "P_ACTION_CODE": "GWC.S.PENDING_OUTBOUND_MESSAGE_BY_ID",
+            "P_OUTBOUND_MESSAGE_QUEUE_REC_ID": 0
+        },
+        "Notes": "One message by outbound_msgs_rec_id. Only returns it after it was claimed (status PROCESSING); a Pending id answers responseCode 2. Put a real id."
+    },
+    {
+        "JHeader": {
+            "client": "GFT_GATEWAY",
+            "clientIP": "72.255.1.149",
+            "accessToken": "fad9017e31bd0927a6bc42996df9e22708b736112f3ef801fd30d7213c146a03",
+            "accessKey": "0f5aac120ac2746e8548dcdb565b06d9772248b51ab669f45c08dc51a4291f16",
+            "Source": "AZSPostman",
+            "Target": "GFTADMIN",
+            "deviceType": "Server",
+            "deviceInfo": "Postman (GFT Gateway Connector)",
+            "deviceID": "72.255.1.149",
+            "viewName": "LOGIN",
+            "clientVersion": "1.0.0",
+            "APIVersion": "1.0.1",
+            "requestedURL": "http://domain.com/WebAPI/ProcessRequest",
+            "debug": "false",
+            "GPSLatitude": "",
+            "GPSLongitude": "",
+            "GPSSpeed": "",
+            "GPSBearing": ""
+        },
+        "JMetaData": {},
+        "JData": {
+            "P_ACTION_CODE": "GWC.I.OUTBOUND_MESSAGE",
+            "P_MESSAGE_TYPE": "EMAIL",
+            "P_FROM_ADDRESS": "no-reply@gft.com",
+            "P_FROM_NAME": "GFT",
+            "P_TO_ADDRESSES": "gwc.test@example.com",
+            "P_CC_LIST": "",
+            "P_BCC_LIST": "",
+            "P_MESSAGE_SUBJECT": "GWC test",
+            "P_MESSAGE_BODY": "<p>GWC test body</p>",
+            "P_ATTACHMENT_LIST": ""
+        },
+        "Notes": "Queue a message (status Pending). P_MESSAGE_TYPE: EMAIL / SMS / WHATSAPP. P_MESSAGE_SUBJECT is required for EMAIL only. Returns jData.outbound_message_queue_rec_id."
+    },
+    {
+        "JHeader": {
+            "client": "GFT_GATEWAY",
+            "clientIP": "72.255.1.149",
+            "accessToken": "fad9017e31bd0927a6bc42996df9e22708b736112f3ef801fd30d7213c146a03",
+            "accessKey": "0f5aac120ac2746e8548dcdb565b06d9772248b51ab669f45c08dc51a4291f16",
+            "Source": "AZSPostman",
+            "Target": "GFTADMIN",
+            "deviceType": "Server",
+            "deviceInfo": "Postman (GFT Gateway Connector)",
+            "deviceID": "72.255.1.149",
+            "viewName": "LOGIN",
+            "clientVersion": "1.0.0",
+            "APIVersion": "1.0.1",
+            "requestedURL": "http://domain.com/WebAPI/ProcessRequest",
+            "debug": "false",
+            "GPSLatitude": "",
+            "GPSLongitude": "",
+            "GPSSpeed": "",
+            "GPSBearing": ""
+        },
+        "JMetaData": {},
+        "JData": {
+            "P_ACTION_CODE": "GWC.U.OUTBOUND_MESSAGE_STATUS",
+            "P_OUTBOUND_MESSAGE_QUEUE_REC_ID": 0,
+            "P_CURRENT_STATUS": "SENT",
+            "P_DELIVERY_STATUS": "DELIVERED"
+        },
+        "Notes": "Set the status after sending. At least one of P_CURRENT_STATUS / P_DELIVERY_STATUS; an empty one keeps its old value. responseCode 2 = id not found. Put a real id."
+    }
+]
