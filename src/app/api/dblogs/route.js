@@ -1,4 +1,4 @@
-import { authenticationRequiredResponse, hasSession } from "@/lib/api-auth";
+import { requireSession } from "@/lib/api-auth";
 
 /**
  * DBAPI Proxy Route
@@ -6,7 +6,8 @@ import { authenticationRequiredResponse, hasSession } from "@/lib/api-auth";
  */
 
 export async function POST(request) {
-    if (!hasSession(request)) return authenticationRequiredResponse();
+    const authError = await requireSession(request);
+    if (authError) return authError;
     try {
         const body = await request.json();
 

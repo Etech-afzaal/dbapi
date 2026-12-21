@@ -3,8 +3,7 @@
         "code": "S.FLIGHT.SCHEDULE.DEPARTURE.AIRLINES",
         "desc": "Get Departure Airlines and Flight Nums",
         "notes": "Enter current or future DepartureDate in YYYYMMDD format (e.g 20240520) and DepartureHour in 24 hours format (e.g. 1600) ",
-        "payload": 
-        {
+        "payload": {
             "ActionCode": "S.FLIGHT.SCHEDULE",
             "ViewName": "ADDRESSES",
             "ClientIP": "72.255.40.37",
@@ -24,10 +23,10 @@
                     "APIPassword": "12345",
                     "RequestedURL": "http://domain.com/WebAPI/ProcessRequest",
                     "Debug": "false",
-                    "GPSLatitude":"40.78200",
-                    "GPSLongitude":"-73.97783",
-                    "GPSSpeed":"22",
-                    "GPSBearing":"55"
+                    "GPSLatitude": "40.78200",
+                    "GPSLongitude": "-73.97783",
+                    "GPSSpeed": "22",
+                    "GPSBearing": "55"
                 },
                 "JMetaData": {},
                 "JData": {
@@ -37,7 +36,7 @@
                     "p_VP_USERID": "2014092400038",
                     "FlightID": "",
                     "DepartureAirport": "LGA",
-                    "DepartureDate": "20261119",
+                    "DepartureDate": "20270116",
                     "DepartureHour": "1300",
                     "ArrivalAirport": "",
                     "ArrivalDate": "",
@@ -53,8 +52,7 @@
         "code": "S.FLIGHT.SCHEDULE.ARRIVAL.AIRLINES",
         "desc": "Get Arrival Airlines and Flight Nums",
         "notes": "Enter current or future ArrivalDate in YYYYMMDD format (e.g 20240520) and ArrivalHour in 24 hours format (e.g. 1600) ",
-        "payload": 
-        {
+        "payload": {
             "ActionCode": "S.FLIGHT.SCHEDULE",
             "ViewName": "ADDRESSES",
             "ClientIP": "72.255.40.37",
@@ -74,10 +72,10 @@
                     "APIPassword": "12345",
                     "RequestedURL": "http://domain.com/WebAPI/ProcessRequest",
                     "Debug": "false",
-                    "GPSLatitude":"40.78200",
-                    "GPSLongitude":"-73.97783",
-                    "GPSSpeed":"22",
-                    "GPSBearing":"55"
+                    "GPSLatitude": "40.78200",
+                    "GPSLongitude": "-73.97783",
+                    "GPSSpeed": "22",
+                    "GPSBearing": "55"
                 },
                 "JMetaData": {},
                 "JData": {
@@ -90,7 +88,7 @@
                     "DepartureDate": "",
                     "DepartureHour": "",
                     "ArrivalAirport": "JFK",
-                    "ArrivalDate": "20261119",
+                    "ArrivalDate": "20270116",
                     "ArrivalHour": "1300",
                     "Airline": "",
                     "SimpleStatus": ""
@@ -99,5 +97,4 @@
             "Notes": "Test Notes ..."
         }
     }
-    
 ]

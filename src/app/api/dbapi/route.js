@@ -1,4 +1,4 @@
-import { authenticationRequiredResponse, hasSession } from "@/lib/api-auth";
+import { requireSession } from "@/lib/api-auth";
 
 /**
  * DBAPI Proxy Route
@@ -9,11 +9,9 @@ export async function POST(request) {
     try {
         const body = await request.json();
 
-        const requestedActionCode = String(body?.ActionCode || "").trim();
-        const isLoginAction = requestedActionCode === "CMN.S.POSTMAN_LOGIN";
-        if (!isLoginAction && !hasSession(request)) {
-            return authenticationRequiredResponse();
-        }
+        // Sign-in goes through /api/auth/login, so every proxied call needs a session.
+        const authError = await requireSession(request);
+        if (authError) return authError;
 
         // Extract DBAPI fields from request - per developer spec
         const {

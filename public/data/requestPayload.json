@@ -830,7 +830,7 @@
                     "p_VCI_CARD_TYPE": "0",
                     "p_VCI_PRIMARY_CARD": "",
                     "p_VCI_CARD_NUM": "371560796392029",
-                    "p_VCI_EXPIRATION_DATE": "10/2026",
+                    "p_VCI_EXPIRATION_DATE": "10/2035",
                     "p_VCI_CVV2_CODE": "123",
                     "p_VCI_ISPERSONAL": "N",
                     "p_VCI_CARD_HOLDER_NAME": "Syed Kazim Bukhari",
@@ -885,7 +885,7 @@
                     "p_VCI_ISPERSONAL": "N",
                     "p_VCI_CARD_TYPE": "0",
                     "p_VCI_CARD_NUM": "371560796392029",
-                    "p_VCI_EXPIRATION_DATE": "10/2016",
+                    "p_VCI_EXPIRATION_DATE": "10/2035",
                     "p_VCI_CVV2_CODE": "123",
                     "p_VCI_ZIP": "11101"
                 }

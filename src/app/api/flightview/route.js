@@ -1,4 +1,4 @@
-import { authenticationRequiredResponse, hasSession } from "@/lib/api-auth";
+import { requireSession } from "@/lib/api-auth";
 
 function safeJsonParse(value) {
   if (typeof value !== "string") return value;
@@ -47,7 +47,8 @@ function findFlightsDeep(obj) {
 }
 
 export async function POST(request) {
-  if (!hasSession(request)) return authenticationRequiredResponse();
+  const authError = await requireSession(request);
+  if (authError) return authError;
   try {
     const body = await request.json();
 
