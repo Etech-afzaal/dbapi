@@ -5,7 +5,7 @@
   flex-wrap: wrap;
   gap: 12px;
   width: 100%;
-  margin: 18px auto 24px;
+  margin: 4px auto 20px;
 }
 
 .link {
@@ -38,27 +38,6 @@
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.homeLink {
-  position: absolute;
-  top: 16px;
-  left: 20px;
-  z-index: 1;
-  min-height: 0;
-  padding: 4px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #0872f5;
-}
-
-a.homeLink:hover {
-  background: transparent;
-  box-shadow: none;
-  text-decoration: underline;
-  transform: none;
 }
 
 a.link:hover {
@@ -95,11 +74,5 @@ a.active:hover {
   .link {
     min-height: 42px;
     font-size: 14px;
-  }
-
-  .homeLink {
-    position: static;
-    flex: 0 0 100%;
-    justify-content: flex-start;
   }
 }

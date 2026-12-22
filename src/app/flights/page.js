@@ -5,6 +5,9 @@ import styles from "../flights.module.css";
 import axios from "axios";
 import Link from "next/link";
 import DashboardNav from "../DashboardNav";
+import PageShell from "../PageShell";
+import PayloadTextArea from "../PayloadTextArea";
+import ResponseMessage from "../ResponseMessage";
 import ActionCodeInput from "../ActionCodeInput";
 
 const FlightViewApiTest = () => {
@@ -20,7 +23,7 @@ const FlightViewApiTest = () => {
 
   const [inProgress, setInProgress] = useState(false);
 
-  const [infoLabel, setInfoLabel] = useState("");
+  const [requestResult, setRequestResult] = useState(""); // "success", "error" or ""
   const [actionCodes, setActionCodes] = useState([]);
   const [selectedActionCode, setSelectedActionCode] = useState("");
 
@@ -73,7 +76,7 @@ const FlightViewApiTest = () => {
     setGatewayApiResponseStatus("");
     setGatewayApiResponseText("");
     setRawGatewayApiResponse("");
-    setInfoLabel("");
+    setRequestResult("");
     setShowRaw(false);
   };
 
@@ -135,11 +138,12 @@ const FlightViewApiTest = () => {
     setGatewayApiResponseStatus("");
     setGatewayApiResponseText("");
     setRawGatewayApiResponse("");
-    setInfoLabel("");
+    setRequestResult("");
     setShowRaw(false);
   };
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setRequestResult("");
     showInProgress();
 
     try {
@@ -158,8 +162,9 @@ const FlightViewApiTest = () => {
         beautifyJson(rawResponse)
       );
 
-      setInfoLabel("API response received successfully.");
+      setRequestResult(apiResponse.success ? "success" : "error");
     } catch (error) {
+      setRequestResult("error");
       setGatewayApiResponseStatus("Error");
       setRawGatewayApiResponse(error.message);
       setGatewayApiResponseText(error.message);
@@ -204,15 +209,10 @@ const FlightViewApiTest = () => {
   };
 
   return (
+    <PageShell title="FlightView API Test" tagline="FlightView API Test Client">
     <div className={styles.container}>
-      <h1 className={styles.heading}>FlightView API Test</h1>
-      <p className={styles.sub_heading}>FlightView API Test Client</p>
       <DashboardNav />
       <form onSubmit={handleSubmit} className={styles.form}>
-        <div className={styles.formGroup}>
-          <label className={styles.infolabel}>{infoLabel}</label>
-        </div>
-
         <div className={styles.formGroup}>
           <label htmlFor="actionCode" className={styles.label}>
             FlightView API Request Action Code
@@ -240,7 +240,8 @@ const FlightViewApiTest = () => {
             >
               {requestCopied ? "Copied!" : "Copy Code"}
             </span>
-            <textarea
+            <PayloadTextArea
+              actionCode={selectedActionCode}
               id="txtGatewayAPIRequest"
               name="txtGatewayAPIRequest"
               value={gatewayApiRequest}
@@ -277,16 +278,19 @@ const FlightViewApiTest = () => {
                 onClick={handleClear}
                 className={styles.clearButton}
               >
-                Reset Input Fields
+                Clear Request &amp; Response
               </button>
             )}
           </div>
         </div>
 
         <div className={styles.formGroup}>
-          <label htmlFor="txtGatewayAPIResponseStatus" className={styles.label}>
-            FlightView API Response Status
-          </label>
+          <div className={styles.labelContainer}>
+            <label htmlFor="txtGatewayAPIResponseStatus" className={styles.label}>
+              FlightView API Response Status
+            </label>
+            <ResponseMessage result={requestResult} />
+          </div>
           <input
             type="text"
             id="txtGatewayAPIResponseStatus"
@@ -343,6 +347,7 @@ const FlightViewApiTest = () => {
         </div>
       </form>
     </div>
+    </PageShell>
   );
 };
 

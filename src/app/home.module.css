@@ -1,106 +1,240 @@
 .home {
-  max-width: 1080px;
-  margin: 64px auto;
-  padding: 0 20px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8faff 0%, #eef4fe 100%);
+  color: #0c0f3d;
 }
 
-.title {
-  margin-bottom: 0;
-  color: #263b53;
-  text-align: center;
+.icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.header {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 30px;
-  min-height: 42px;
+.wave {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
 }
 
 .logoutButton {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 10px 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  padding: 9px 15px;
   border: 0;
-  border-radius: 6px;
-  background: #0070f3;
+  border-radius: 8px;
+  background: #cf1f3f;
   color: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background 0.18s;
+}
+
+.logoutButton svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .logoutButton:hover {
-  background: #005bb5;
+  background: #b01733;
+}
+
+.logoutButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 .cards {
+  width: 100%;
+  max-width: 1584px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 7vw, 120px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 40px 38px;
+  padding-top: 44px;
+  padding-bottom: 52px;
 }
 
 .card {
-  padding: 28px;
-  border: 1px solid #dce7f2;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(62, 111, 166, 0.1);
+  overflow: hidden;
+  border: 1px solid #d3dff3;
+  border-top: 7px solid var(--accent);
+  border-radius: 20px;
+  background: #f9fbff;
+  box-shadow: 0 8px 20px rgba(50, 90, 170, 0.1);
 }
 
-.card h2 {
-  margin-bottom: 20px;
-  color: #263b53;
+.elite { --accent: #1553dc; --tint: #dbe9ff; --wave: #8cb6ff; --link-icon: #1a5fe0; }
+.xyzcar { --accent: #6029cf; --tint: #ebe0ff; --wave: #b48cff; --link-icon: #5527b5; }
+.blinkride { --accent: #0faa49; --tint: #d9f7e3; --wave: #8fe3ae; --link-icon: #0e8f45; }
+.gft { --accent: #ff7a0a; --tint: #ffecd9; --wave: #ffbd80; --link-icon: #704a38; }
+
+.cardHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-height: 120px;
+  padding: 20px 38px;
+  background: linear-gradient(90deg, #f7faff, var(--tint));
 }
 
-.card h2 a:hover {
-  color: #0872f5;
+.cardHeader .wave {
+  width: 30%;
+  height: 85%;
+  fill: var(--wave);
+}
+
+.cardHeader .wave path {
+  opacity: 0.38;
+}
+
+.cardIcon {
+  position: relative;
+  width: 84px;
+  height: 80px;
+  flex: none;
+  object-fit: contain;
+}
+
+/* Includes the "Luxury Executive Sedan Service" line, so it needs more width */
+.xyzcar .cardIcon {
+  width: 194px;
+}
+
+.xyzcar .cardMark {
+  display: none;
+}
+
+.cardHeading {
+  position: relative;
+  min-width: 0;
+}
+
+.cardHeading h2 {
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cardHeading p {
+  margin-top: 4px;
+  color: #454b78;
+  font-size: 20px;
 }
 
 .links {
   display: grid;
-  gap: 12px;
+  gap: 7px;
+  padding: 10px 27px 24px;
 }
 
-.links a,
+.link {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  min-height: 55px;
+  padding: 10px 22px 10px 24px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(50, 80, 150, 0.13);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background 0.18s, box-shadow 0.18s;
+}
+
+.link > .icon {
+  color: var(--link-icon);
+}
+
+.link > .chevron {
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  color: #343a68;
+  transition: transform 0.18s;
+}
+
+a.link:hover {
+  background: var(--tint);
+  box-shadow: 0 4px 12px rgba(50, 80, 150, 0.2);
+}
+
+a.link:hover > .chevron {
+  transform: translateX(3px);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .disabled {
-  display: block;
-  padding: 13px 16px;
-  border-radius: 8px;
-  background: #f2f7fc;
-  color: #263b53;
-}
-
-.links a:hover {
-  background: #e3f0ff;
-  color: #0872f5;
-}
-
-.links a:focus-visible,
-.card h2 a:focus-visible {
-  outline: 2px solid #0872f5;
-  outline-offset: 3px;
-}
-
-.disabled {
-  background: #f0f0f0;
-  color: #999;
+  background: #f1f3f8;
+  box-shadow: none;
+  color: #747a96;
   cursor: not-allowed;
 }
 
-@media (max-width: 900px) {
-  .home { margin: 32px auto; }
+.disabled > .icon {
+  color: #9298b0;
+}
+
+@media (max-width: 1400px) {
+  .cardHeading p { font-size: 16px; }
+  .logoutButton { padding: 8px 14px; font-size: 14px; }
+  .cards { gap: 28px; padding-top: 32px; padding-bottom: 40px; }
+  .cardHeader { min-height: 98px; padding: 16px 28px; gap: 20px; }
+  .cardIcon { width: 68px; height: 64px; }
+  .xyzcar .cardIcon { width: 156px; }
+  .cardHeading h2 { font-size: 25px; }
+  .links { padding: 10px 20px 20px; }
+  .link { min-height: 48px; gap: 20px; padding: 9px 18px; font-size: 18px; }
+  .icon { width: 25px; height: 25px; }
+}
+
+/* Two narrow columns: no room for the wide XYZ logo, so show only the emblem */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .xyzcar .cardIcon { display: none; }
+  .xyzcar .cardMark { display: block; width: 68px; }
+}
+
+@media (max-width: 860px) {
   .cards { grid-template-columns: 1fr; gap: 20px; }
 }
 
-@media (max-width: 480px) {
-  .home { padding: 0 12px; }
-  .card { padding: 20px; }
-  .title { font-size: 1.7rem; padding-right: 92px; }
-  .header { justify-content: flex-start; }
-  .logoutButton { padding: 9px 12px; font-size: 13px; }
+@media (max-width: 560px) {
+  .logoutButton { padding: 8px 11px; font-size: 13px; }
+  .cards { padding-top: 20px; }
+  .cardHeader { padding: 14px 16px; gap: 14px; }
+  .cardIcon { width: 54px; height: 52px; }
+  /* The text line is unreadable this small: show only the emblem */
+  .xyzcar .cardIcon { display: none; }
+  .xyzcar .cardMark { display: block; width: 54px; }
+  .cardHeading h2 { font-size: 21px; }
+  .cardHeading p { font-size: 14px; }
+  .links { padding: 10px 12px 16px; }
+  .link { gap: 14px; padding: 9px 14px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link, .link > .chevron, .logoutButton { transition: none; }
 }

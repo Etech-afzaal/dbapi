@@ -7,6 +7,7 @@ import axios from "axios";
 import Link from "next/link";
 import { jsonrepair } from "jsonrepair";
 import DashboardNav from "../DashboardNav";
+import PageShell from "../PageShell";
 
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -332,9 +333,8 @@ const DatabaseViewer = () => {
   };
 
   return (
+    <PageShell title="Database Logs Viewer" tagline="View and search database request logs">
     <div className={styles.container}>
-      <h1 className={styles.heading}>Database Logs Viewer</h1>
-      <p className={styles.sub_heading}>View and search database request logs</p>
       <DashboardNav />
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.filterRow}>
@@ -511,6 +511,7 @@ const DatabaseViewer = () => {
         </div>
       )}
     </div>
+    </PageShell>
   );
 };
 

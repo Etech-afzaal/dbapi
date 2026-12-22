@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 64 46" width="64" height="46">
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop offset="0" stop-color="#ffb71c"/><stop offset="1" stop-color="#d08a12"/></linearGradient>
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8ec"/></linearGradient>
+  </defs>
+  <g fill="none" stroke-width="2.05" stroke-miterlimit="10">
+    <path stroke="url(#gold)" d="M15.4 1.4H53.9V9.4L51.2 7.8H39.2V40L44.4 44H27.9L33 40V7.8H23.4Z"/>
+    <path stroke="url(#silver)" d="M44.7 20.6H58.9V1.4H71.6L65 6.6V40L69.7 44H54.7L58.9 40V26.4H44.7"/>
+  </g>
+</svg>

@@ -1,0 +1,128 @@
+.header {
+  position: relative;
+  z-index: 100;
+  background: linear-gradient(90deg, #0d1f4f 0%, #112f66 48%, #1d1c5c 78%, #35258a 100%);
+  color: #fff;
+}
+
+.wave {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  height: 100%;
+  fill: #6d3fe0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.wave path {
+  opacity: 0.45;
+}
+
+/* Equal side columns keep the heading in the true center of the header */
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1584px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 7vw, 120px);
+}
+
+.control {
+  justify-self: end;
+}
+
+.homeLink {
+  display: block;
+  width: fit-content;
+  border-radius: 6px;
+}
+
+.brand img {
+  vertical-align: middle;
+}
+
+.homeLink:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.clientLogo {
+  width: auto;
+  height: 54px;
+}
+
+/* A wide wordmark, so it needs less height than the square logos */
+.clientLogo.elite {
+  height: 36px;
+}
+
+/* Includes the "Luxury Executive Sedan Service" line, so it needs more height */
+.clientLogo.xyzcar {
+  height: 68px;
+}
+
+.clientLogo.xyzcarMark {
+  display: none;
+}
+
+.brandLogo {
+  width: 180px;
+  height: auto;
+}
+
+.brandMark {
+  display: none;
+}
+
+.heading {
+  min-width: 0;
+  text-align: center;
+}
+
+.heading h1 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.heading p {
+  margin-top: 2px;
+  color: #c3d1f0;
+  font-size: 15px;
+}
+
+@media (max-width: 1400px) {
+  .inner { min-height: 68px; gap: 18px; }
+  .clientLogo { height: 50px; }
+  .clientLogo.elite { height: 33px; }
+  .clientLogo.xyzcar { height: 62px; }
+  .brandLogo { width: 168px; }
+  .heading h1 { font-size: 23px; }
+  .heading p { font-size: 14px; }
+}
+
+/* No room for the full logo: show only the TH symbol */
+@media (max-width: 1000px) {
+  .brandLogo { display: none; }
+  .brandMark { display: block; }
+}
+
+@media (max-width: 560px) {
+  .inner { min-height: 58px; gap: 12px; }
+  .clientLogo { height: 42px; }
+  .clientLogo.elite { height: 24px; }
+  /* The text line is unreadable this small: show only the emblem */
+  .clientLogo.xyzcar { display: none; }
+  .clientLogo.xyzcarMark { display: block; }
+  .brandMark { width: 42px; height: auto; }
+  .heading h1 { font-size: 18px; }
+  .heading p { display: none; }
+}

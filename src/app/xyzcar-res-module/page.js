@@ -5,6 +5,9 @@ import styles from "../page.module.css";
 import axios from "axios";
 import Link from "next/link";
 import DashboardNav from "../DashboardNav";
+import PageShell from "../PageShell";
+import PayloadTextArea from "../PayloadTextArea";
+import ResponseMessage from "../ResponseMessage";
 import ActionCodeInput from "../ActionCodeInput";
 
 const GatewayApiTest = () => {
@@ -20,7 +23,7 @@ const GatewayApiTest = () => {
 
   const [inProgress, setInProgress] = useState(false);
 
-  const [infoLabel, setInfoLabel] = useState("");
+  const [requestResult, setRequestResult] = useState(""); // "success", "error" or ""
   const [actionCodes, setActionCodes] = useState([]);
   const [selectedActionCode, setSelectedActionCode] = useState("");
 
@@ -87,7 +90,7 @@ const GatewayApiTest = () => {
     setGatewayApiResponseStatus("");
     setGatewayApiResponseText("");
     setRawGatewayApiResponse("");
-    setInfoLabel("");
+    setRequestResult("");
     setShowRaw(false);
   };
 
@@ -149,7 +152,7 @@ const GatewayApiTest = () => {
     setGatewayApiResponseStatus("");
     setGatewayApiResponseText("");
     setRawGatewayApiResponse("");
-    setInfoLabel("");
+    setRequestResult("");
     setShowRaw(false);
   };
 
@@ -160,14 +163,14 @@ const GatewayApiTest = () => {
     if (!gatewayApiRequest || gatewayApiRequest.trim() === "") {
       setGatewayApiResponseStatus("Error");
       setGatewayApiResponseText("Error: Please select an action code or provide a request payload");
+      setRequestResult("error");
       return;
     }
 
+    setRequestResult("");
     showInProgress();
 
     try {
-      let info = "";
-
       // Step 2: Make a request to DBAPI or API Gateway
       const apiResponse = await callDBAPI(
         gatewayApiUrl,
@@ -177,12 +180,9 @@ const GatewayApiTest = () => {
       setRawGatewayApiResponse(apiResponse.text); // Save raw response
       setGatewayApiResponseText(beautifyJson(apiResponse.text)); // Save beautified response
 
-      const statusString = String(apiResponse.status);
-      if (statusString.includes("200"))
-        info += "API response received successfully.";
-
-      setInfoLabel(info);
+      setRequestResult(apiResponse.success ? "success" : "error");
     } catch (error) {
+      setRequestResult("error");
       setGatewayApiResponseStatus("Error");
       let errorMsg = error.message || "Unknown error";
       if (typeof errorMsg === 'object') {
@@ -251,15 +251,10 @@ const GatewayApiTest = () => {
   };
 
   return (
+    <PageShell title="XYZCar Postman" tagline="XYZCar Reservation and Profile API Test Client">
     <div className={styles.container}>
-      <h1 className={styles.heading}>XYZCar Postman</h1>
-      <p className={styles.sub_heading}>XYZCar Reservation and Profile API Test Client</p>
       <DashboardNav />
       <form onSubmit={handleSubmit} className={styles.form}>
-        <div className={styles.formGroup}>
-          <label className={styles.infolabel}>{infoLabel}</label>
-        </div>
-
         <div className={styles.formGroup}>
           <label htmlFor="actionCode" className={styles.label}>
             XYZCar API Request Test
@@ -287,7 +282,8 @@ const GatewayApiTest = () => {
             >
               {requestCopied ? "Copied!" : "Copy Code"}
             </span>
-            <textarea
+            <PayloadTextArea
+              actionCode={selectedActionCode}
               id="txtGatewayAPIRequest"
               name="txtGatewayAPIRequest"
               value={gatewayApiRequest}
@@ -325,16 +321,19 @@ const GatewayApiTest = () => {
                 onClick={handleClear}
                 className={styles.clearButton}
               >
-                Reset Input Fields
+                Clear Request &amp; Response
               </button>
             )}
           </div>
         </div>
 
         <div className={styles.formGroup}>
-          <label htmlFor="txtGatewayAPIResponseStatus" className={styles.label}>
-            XYZCar API Response Status
-          </label>
+          <div className={styles.labelContainer}>
+            <label htmlFor="txtGatewayAPIResponseStatus" className={styles.label}>
+              XYZCar API Response Status
+            </label>
+            <ResponseMessage result={requestResult} />
+          </div>
           <input
             type="text"
             id="txtGatewayAPIResponseStatus"
@@ -391,6 +390,7 @@ const GatewayApiTest = () => {
         </div>
       </form>
     </div>
+    </PageShell>
   );
 };
 

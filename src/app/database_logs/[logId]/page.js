@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import PageShell from "../../PageShell";
 import styles from "../page.module.css";
 
 const LogDetailsPage = ({ params }) => {
@@ -45,19 +46,19 @@ const LogDetailsPage = ({ params }) => {
 
   if (!logData) {
     return (
-      <div className={styles.container}>
-        <Link href="/database_logs">← Back to Logs</Link>
-        <h1 className={styles.heading}>Log Details</h1>
-        <p>No log data found. Please go back and select a row again.</p>
-      </div>
+      <PageShell title="Log Details" tagline="Full request and response for one log entry">
+        <div className={styles.container}>
+          <Link href="/database_logs">← Back to Logs</Link>
+          <p>No log data found. Please go back and select a row again.</p>
+        </div>
+      </PageShell>
     );
   }
 
   return (
+    <PageShell title={`Log Details #${params.logId}`} tagline="Full request and response for one log entry">
     <div className={styles.container}>
       <Link href="/database_logs">← Back to Logs</Link>
-
-      <h1 className={styles.heading}>Log Details #{params.logId}</h1>
 
       <div className={styles.detailsGrid}>
         {logData.columns.map((column) => (
@@ -68,6 +69,7 @@ const LogDetailsPage = ({ params }) => {
         ))}
       </div>
     </div>
+    </PageShell>
   );
 };
 

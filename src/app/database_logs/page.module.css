@@ -8,18 +8,6 @@
   background-color: #fff;
 }
 
-.heading {
-  text-align: center;
-  color: #333;
-  margin-bottom: 0;
-}
-
-.sub_heading {
-  text-align: center;
-  color: #462d2d;
-  margin-bottom: 10px;
-}
-
 .form {
   display: flex;
   flex-direction: column;
@@ -385,14 +373,12 @@
 
 @media (max-width: 768px) {
   .container { padding: 20px 16px; }
-  .heading { font-size: clamp(1.6rem, 5vw, 2rem); }
   .modalHeader { gap: 10px; flex-wrap: wrap; }
   .modalHeaderActions { gap: 12px; }
 }
 
 @media (max-width: 480px) {
   .container { padding: 16px 12px; }
-  .sub_heading { font-size: 0.9rem; }
   .buttonWrapper, .buttonWrapper .submitButton { width: 100%; }
   .modalOverlay { padding: 10px; }
   .modalContent { padding: 12px; }

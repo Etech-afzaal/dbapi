@@ -9,18 +9,6 @@
   background-color: #fff;
 }
 
-.heading {
-  text-align: center;
-  color: #333;
-  margin-bottom: 0px;
-}
-
-.sub_heading {
-  text-align: center;
-  color: #462d2d;
-  margin-bottom: 10px;
-}
-
 .form {
   display: flex;
   flex-direction: column;
@@ -35,15 +23,6 @@
   font-weight: bold;
   display: block;
   color: #555;
-}
-
-.infolabel {
-
-  margin-bottom: 5px;
-  font-weight: bold;
-  display: block;
-  color: red;
-  text-align: center;
 }
 
 .input,
@@ -149,26 +128,28 @@
 
 @media (max-width: 768px) {
   .container { padding: 20px 16px; }
-  .heading { font-size: clamp(1.6rem, 5vw, 2rem); }
   .labelContainer { gap: 12px; flex-wrap: wrap; }
 }
 
 @media (max-width: 480px) {
   .container { padding: 16px 12px; }
-  .sub_heading { font-size: 0.9rem; }
   .buttonRow { align-items: stretch; flex-direction: column; gap: 0; }
   .submitButton, .clearButton { width: 100%; }
   .lblLink { flex-wrap: wrap; }
 }
 
 .clearButton {
-
-  padding: 10px 15px;
-  background-color: #0070f3;
-  color: #fff;
-  border: none;
+  padding: 9px 15px;
+  background-color: #fff;
+  color: #c62839;
+  border: 1px solid #d64555;
   border-radius: 4px;
   cursor: pointer;
   text-align: center;
   margin-bottom: 25px;
+}
+
+.clearButton:hover {
+  background-color: #fdf0f1;
+  border-color: #b01f30;
 }

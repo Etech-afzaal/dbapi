@@ -1,56 +1,68 @@
+import Image from "next/image";
 import Link from "next/link";
+import AppHeader from "./AppHeader";
+import LogoutButton from "./LogoutButton";
+import SiteIcon from "./SiteIcon";
+import Wave from "./Wave";
+import { figtree } from "./fonts";
+import blinkrideLogo from "./logos/blinkride.png";
+import eliteLogo from "./logos/elite-blue.png";
+import gftLogo from "./logos/gft-lime.png";
+import xyzcarLogo from "./logos/xyzcar-full-dark.png";
+import xyzcarMark from "./logos/xyzcar.png";
+import { SITE_GROUPS } from "./site-links";
 import styles from "./home.module.css";
+
+// Dark or colored versions, since the cards are light.
+const LOGOS = {
+  elite: eliteLogo,
+  xyzcar: xyzcarLogo,
+  blinkride: blinkrideLogo,
+  gft: gftLogo,
+};
 
 export default function Home() {
   return (
-    <main className={styles.home}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>Postman API Clients</h1>
-        <form action="/api/auth/logout" method="post">
-          <button className={styles.logoutButton} type="submit">Log out</button>
-        </form>
-      </header>
-      <div className={styles.cards}>
-        <section className={styles.card} aria-labelledby="elite-title">
-          <h2 id="elite-title">Elite Postman</h2>
-          <div className={styles.links}>
-            <Link href="/elite-postman">Elite Postman</Link>
-            <Link href="/flights">FlightView API</Link>
-            <Link href="/database_logs">View Database Logs</Link>
-          </div>
-        </section>
-        <section className={styles.card} aria-labelledby="xyz-title">
-          <h2 id="xyz-title">XYZCar Postman</h2>
-          <div className={styles.links}>
-            <Link href="/xyzcar-res-module">XYZCar Postman</Link>
-            <span className={styles.disabled} aria-disabled="true">
-              View Database Logs
-            </span>
-          </div>
-        </section>
-        <section className={styles.card} aria-labelledby="blinkride-title">
-          <h2 id="blinkride-title">BlinkRide Postman</h2>
-          <div className={styles.links}>
-            <Link href="/blinkride/driver-native">BR Driver Native App</Link>
-            <Link href="/blinkride/io-web-portal">BR IO Web Portal</Link>
-            <Link href="/blinkride/customer-app">BR Customer App</Link>
-            <span className={styles.disabled} aria-disabled="true">
-              View Database Logs
-            </span>
-          </div>
-        </section>
-        <section className={styles.card} aria-labelledby="gft-title">
-          <h2 id="gft-title">GFT Postman</h2>
-          <div className={styles.links}>
-            <Link href="/gft-postman">GFT Postman</Link>
-            <Link href="/gft-postman/admin-app">GFT Admin App</Link>
-            <Link href="/gft-postman/gateway-connector">GFT Gateway Connector</Link>
-            <span className={styles.disabled} aria-disabled="true">
-              View Database Logs
-            </span>
-          </div>
-        </section>
-      </div>
-    </main>
+    <div className={`${styles.home} ${figtree.className}`}>
+      <AppHeader
+        title="AZS Postman Client"
+        tagline="Send test requests to the Elite, XYZCar, BlinkRide and GFT APIs."
+      >
+        <LogoutButton className={styles.logoutButton} />
+      </AppHeader>
+      <main className={styles.cards}>
+        {SITE_GROUPS.map((card) => (
+          <section key={card.id} className={`${styles.card} ${styles[card.id]}`} aria-labelledby={`${card.id}-title`}>
+            <div className={styles.cardHeader}>
+              <Wave className={styles.wave} />
+              <Image className={styles.cardIcon} src={LOGOS[card.id]} alt="" unoptimized priority />
+              {card.id === "xyzcar" && (
+                <Image className={`${styles.cardIcon} ${styles.cardMark}`} src={xyzcarMark} alt="" unoptimized priority />
+              )}
+              <div className={styles.cardHeading}>
+                <h2 id={`${card.id}-title`}>{card.title}</h2>
+                <p>{card.description}</p>
+              </div>
+            </div>
+            <div className={styles.links}>
+              {card.links.map(({ href, label, icon }) =>
+                href ? (
+                  <Link key={label} className={styles.link} href={href}>
+                    <SiteIcon name={icon} className={styles.icon} />
+                    <span>{label}</span>
+                    <SiteIcon name="chevron" className={`${styles.icon} ${styles.chevron}`} />
+                  </Link>
+                ) : (
+                  <span key={label} className={`${styles.link} ${styles.disabled}`} aria-disabled="true">
+                    <SiteIcon name={icon} className={styles.icon} />
+                    <span>{label}</span>
+                  </span>
+                ),
+              )}
+            </div>
+          </section>
+        ))}
+      </main>
+    </div>
   );
 }

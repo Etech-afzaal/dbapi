@@ -48,7 +48,7 @@ export default function LoginPage() {
             <div className={styles.passwordLabel}><label htmlFor="password">Password</label></div>
             <div className={styles.inputWrap}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="8" width="13" height="9" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 1 1 7 0v2m-3.5 4v2"/></svg><input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required /><button className={styles.passwordToggle} type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}><svg viewBox="0 0 20 20" aria-hidden="true">{showPassword ? <><path d="M2.5 10s2.7-5 7.5-5 7.5 5 7.5 5-2.7 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2"/><path d="m3 3 14 14"/></> : <><path d="M2.5 10s2.7-5 7.5-5 7.5 5 7.5 5-2.7 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2"/></>}</svg></button></div>
             {error && <div className={styles.error} role="alert">{error}</div>}
-            <button className={styles.submit} type="submit" disabled={busy}>{busy ? <><span className={styles.spinner} /> Signing you in…</> : <>Sign in <span aria-hidden="true">→</span></>}</button>
+            <button className={styles.submit} type="submit" disabled={busy}>{busy ? <><span className={styles.spinner} /> Signing you in…</> : <>Sign in <svg className={styles.submitIcon} viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13m-5-5 5 5-5 5"/></svg></>}</button>
           </form>
         </div>
       </section>
